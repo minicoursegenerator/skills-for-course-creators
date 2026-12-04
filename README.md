@@ -32,7 +32,7 @@ npx skills add minicoursegenerator/edu-role-play
 - Design: use `backwards-design-unit-planner`, `k12-lesson-planning`, or `criterion-referenced-rubric-generator` when you are planning the unit, lesson, or assessment before producing assets.
 - Research: use `content-research-writer`, `deep-research`, `youtube-full`, `youtube-transcript`, `notebooklm-skill`, or `x-twitter-scraper` when source material needs to be gathered, summarized, or grounded.
 - Convert: use `pdf`, `docx`, `pptx`, `xlsx`, or `markdown-to-epub-converter` when you need to move between source formats and learner-ready formats.
-- Visualize: use `d3js-visualization`, `canvas-design`, or `image-enhancer` for charts, diagrams, visuals, and presentation polish.
+- Visualize: use `d3js-visualization`, `canvas-design`, `image-enhancer`, or `kling-ai` for charts, diagrams, visuals, and presentation polish.
 - Practice: use `edu-role-play` for learner-vs-AI scenario practice with objectives and scoring, or `retrieval-practice-generator` for quiz starters and low-stakes recall activities.
 - Analyze: use `meeting-insights-analyzer` for transcripts from trainings, coaching sessions, stakeholder interviews, or team meetings.
 - Publish: use `google-workspace-skills`, `file-organizer`, and Mini Course Generator to organize assets, collaborate, and deliver courses.
@@ -101,6 +101,7 @@ The machine-readable source for this list is [`catalog.yml`](catalog.yml). A gen
 | [`canvas-design`](https://github.com/skillcreatorai/Awesome-Agent-Skills) | course creator, instructional designer | Create static visual assets for course pages, worksheets, and quick explainers. |
 | [`image-enhancer`](https://github.com/skillcreatorai/Awesome-Agent-Skills) | course creator, trainer | Improve screenshots and rough visuals before placing them into lessons or slides. |
 | [`brand-guidelines`](https://github.com/anthropics/skills/tree/main/skills/brand-guidelines) | course creator, instructional designer, L&D | Apply one brand system across decks, handouts, and course visuals so assets stay consistent. |
+| [`kling-ai`](https://github.com/klingai-tech/claude-plugin/tree/main/skills/kling-ai) | course creator, instructional designer, trainer | Plan storyboards and generate illustrative lesson images, short scenario videos, and reusable character Elements through the official Kling AI MCP skill (China region available in [`klingai-tech/claude-plugin-cn`](https://github.com/klingai-tech/claude-plugin-cn)). |
 
 ### Delivery and productivity
 

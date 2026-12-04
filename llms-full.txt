@@ -229,6 +229,14 @@ brand-guidelines
 - License: See source
 - First party: false
 
+kling-ai
+- Source: https://github.com/klingai-tech/claude-plugin/tree/main/skills/kling-ai
+- Owner: klingai-tech
+- Summary: Plan storyboards and generate illustrative lesson images, short scenario videos, and reusable character Elements through the official Kling AI MCP skill (China region available in klingai-tech/claude-plugin-cn).
+- Audience: course creator, instructional designer, trainer
+- License: MIT
+- First party: false
+
 ## Delivery and productivity
 
 google-workspace-skills
