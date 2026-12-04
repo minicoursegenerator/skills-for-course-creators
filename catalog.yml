@@ -296,6 +296,18 @@ skills:
     license: See source
     first_party: false
 
+  - name: kling-ai
+    category: visual-learning
+    url: https://github.com/klingai-tech/claude-plugin/tree/main/skills/kling-ai
+    owner: klingai-tech
+    summary: Plan storyboards and generate illustrative lesson images, short scenario videos, and reusable character Elements through the official Kling AI MCP skill (China region available in klingai-tech/claude-plugin-cn).
+    audience:
+      - course creator
+      - instructional designer
+      - trainer
+    license: MIT
+    first_party: false
+
   - name: accessibility-skills
     category: delivery-productivity
     url: https://github.com/mgifford/accessibility-skills
