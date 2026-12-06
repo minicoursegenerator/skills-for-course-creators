@@ -101,6 +101,7 @@ The machine-readable source for this list is [`catalog.yml`](catalog.yml). A gen
 | [`canvas-design`](https://github.com/skillcreatorai/Awesome-Agent-Skills) | course creator, instructional designer | Create static visual assets for course pages, worksheets, and quick explainers. |
 | [`image-enhancer`](https://github.com/skillcreatorai/Awesome-Agent-Skills) | course creator, trainer | Improve screenshots and rough visuals before placing them into lessons or slides. |
 | [`brand-guidelines`](https://github.com/anthropics/skills/tree/main/skills/brand-guidelines) | course creator, instructional designer, L&D | Apply one brand system across decks, handouts, and course visuals so assets stay consistent. |
+| [`giky-b2b-explainer-motion`](https://github.com/shisan12323/giky-api-visual-planner/tree/7e894edac96bd933d539e4aea6cf74e843b023b6/skills/giky-b2b-explainer-motion) | course creator, instructional designer, trainer | Plan a short process illustration for a narrated lesson and estimate paid generation before approving a render. |
 | [`kling-ai`](https://github.com/klingai-tech/claude-plugin/tree/main/skills/kling-ai) | course creator, instructional designer, trainer | Plan storyboards and generate illustrative lesson images, short scenario videos, and reusable character Elements through the official Kling AI MCP skill (China region available in [`klingai-tech/claude-plugin-cn`](https://github.com/klingai-tech/claude-plugin-cn)). |
 
 ### Delivery and productivity

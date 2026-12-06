@@ -344,6 +344,20 @@
       "first_party": false
     },
     {
+      "name": "giky-b2b-explainer-motion",
+      "category": "visual-learning",
+      "url": "https://github.com/shisan12323/giky-api-visual-planner/tree/7e894edac96bd933d539e4aea6cf74e843b023b6/skills/giky-b2b-explainer-motion",
+      "owner": "shisan12323",
+      "summary": "Plan a short process illustration for a narrated lesson and estimate paid generation before approving a render.",
+      "audience": [
+        "course creator",
+        "instructional designer",
+        "trainer"
+      ],
+      "license": "See source",
+      "first_party": false
+    },
+    {
       "name": "kling-ai",
       "category": "visual-learning",
       "url": "https://github.com/klingai-tech/claude-plugin/tree/main/skills/kling-ai",

@@ -229,6 +229,14 @@ brand-guidelines
 - License: See source
 - First party: false
 
+giky-b2b-explainer-motion
+- Source: https://github.com/shisan12323/giky-api-visual-planner/tree/7e894edac96bd933d539e4aea6cf74e843b023b6/skills/giky-b2b-explainer-motion
+- Owner: shisan12323
+- Summary: Plan a short process illustration for a narrated lesson and estimate paid generation before approving a render.
+- Audience: course creator, instructional designer, trainer
+- License: See source
+- First party: false
+
 kling-ai
 - Source: https://github.com/klingai-tech/claude-plugin/tree/main/skills/kling-ai
 - Owner: klingai-tech
