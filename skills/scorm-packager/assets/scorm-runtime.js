@@ -176,14 +176,11 @@
       raw = Math.min(max, Math.max(min, Number(raw)));
       var pct = max > min ? (raw - min) / (max - min) * 100 : 0;
       if (lms) {
-        if (ver === '1.2') {
-          // SCORM 1.2 LMSs compare score.raw directly with the manifest's masteryscore (0-100),
-          // so always report a percentage, whatever range the content counts in.
-          set(k('min'), 0); set(k('max'), 100); set(k('raw'), Math.round(pct * 100) / 100);
-        } else {
-          set(k('min'), min); set(k('max'), max); set(k('raw'), Math.round(raw * 100) / 100);
-          set(k('scaled'), (Math.round(pct) / 100).toFixed(2));
-        }
+        // Always report a 0-100 percentage, whatever range the content counts in.
+        // SCORM 1.2 LMSs compare score.raw directly with the manifest's masteryscore (0-100),
+        // and Moodle grades SCORM 2004 from score.raw out of 100 too (1 of 2 would show as 1%).
+        set(k('min'), 0); set(k('max'), 100); set(k('raw'), Math.round(pct * 100) / 100);
+        if (ver === '2004') set(k('scaled'), (Math.round(pct) / 100).toFixed(2));
       }
       if (MASTERY !== null) setStatus(pct >= MASTERY ? 'passed' : 'failed');
       else if (lms) commit();
