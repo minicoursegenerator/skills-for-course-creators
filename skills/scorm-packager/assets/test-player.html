@@ -140,6 +140,10 @@
       if (is12 && k.indexOf('cmi.core.') !== 0 && k.indexOf('cmi.') === 0 && /^cmi\.(completion_status|success_status|score\.|learner_)/.test(k)) {
         lastError = '401'; line('warn', 'SCORM 2004 key sent to a 1.2 API: ' + k); return 'false';
       }
+      if (is12 && /^cmi\.interactions\.\d+\.description$/.test(k)) {
+        // Not in SCORM 1.2. Strict LMSs reject it like this; ScormRT then stops sending it.
+        lastError = '401'; expected = true; return 'false';
+      }
       if (!is12 && /^cmi\.core\./.test(k)) { lastError = '401'; line('warn', 'SCORM 1.2 key sent to a 2004 API: ' + k); return 'false'; }
       if (k === 'cmi.suspend_data' && String(val).length > (is12 ? 4096 : 64000)) {
         line('warn', 'suspend_data is ' + String(val).length + ' characters, over the ' + (is12 ? '4,096' : '64,000') + ' limit');
@@ -147,11 +151,19 @@
       store[k] = String(val); lastError = '0'; render(); return 'true';
     }
     function commit() { if (state !== 'running') { lastError = is12 ? '301' : '142'; return 'false'; } persist(); return 'true'; }
+    var expected = false;
     function wrap(name, fn) {
       return function () {
         var args = [].slice.call(arguments);
+        expected = false;
         var r = fn.apply(null, args);
-        rec(name, args, r, lastError);
+        if (expected) {
+          calls.push({ method: name, args: args, result: r, error: lastError, expected: true, t: Date.now() });
+          line('warn', name + '(' + JSON.stringify(args[0]) + ') → "false": interaction description is not part of SCORM 1.2. ' +
+            'Strict LMSs reject it (as here) and ScormRT stops sending it; hosts such as Mini Course Generator accept it as the question text.');
+        } else {
+          rec(name, args, r, lastError);
+        }
         return r;
       };
     }

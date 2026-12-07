@@ -30,6 +30,8 @@
   - The player exposes the 1.2 and 2004 APIs at the same time, which is why the runtime prefers the version in `data-scorm-version`.
   - The player resizes the iframe from `postMessage({ type: 'scorm-height', height }, '*')` messages sent to `window.top`, so short activities can avoid empty space by posting their content height.
   - Each launch starts with a fresh SCORM data model, so use `save()` and `load()` for resume.
+  - The learner answer report shows each `ScormRT.interaction()` as one row, with the question text taken from `description` (in SCORM 1.2 too), the answer, the correct answer, and right or wrong. Interactions without `description` appear without question text.
+  - Hosted package files are cached for about 5 minutes, so after replacing a package, an already-open browser can keep running the old files for a while.
 - **Large media:** many LMSs cap uploads at 100-500 MB. Host long videos on a streaming platform and embed them, instead of putting MP4s in the zip.
 
 ## Manual zip, if you cannot run the script

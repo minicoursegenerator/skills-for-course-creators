@@ -41,6 +41,7 @@
   var t0 = Date.now();
   var nextIx = 0;        // interaction slot; some hosts report _count = 0 forever
   var lastStatus = null;
+  var desc12 = null;      // SCORM 1.2: does this LMS accept interaction descriptions?
 
   function log() {
     if (!DEBUG) return;
@@ -208,14 +209,20 @@
 
       set(p + 'id', String(q.id || 'q' + (n + 1)).replace(/[^\w.:-]/g, '_').slice(0, 250));
       set(p + 'type', type);
-      if (ver === '2004') {
-        if (q.description) set(p + 'description', String(q.description).slice(0, 250));
-        set(p + 'timestamp', timestamp04());
-      } else {
-        set(p + 'time', timestamp12());
-      }
+      if (ver === '2004') set(p + 'timestamp', timestamp04());
+      else set(p + 'time', timestamp12());
       if (q.correct !== undefined) set(p + 'correct_responses.0.pattern', fmt(q.correct));
       if (q.response !== undefined) set(p + (ver === '1.2' ? 'student_response' : 'learner_response'), fmt(q.response));
+      // The question text goes between the response and the result on purpose. Some hosts
+      // (Mini Course Generator among them) record one answer row each time a response or a
+      // result is set, holding the values from before that call. In this order the response
+      // row has neither question nor answer and is dropped, and the result row carries the
+      // question, the answer, and the key. SCORM 1.2 has no description element: it is still
+      // offered once for those hosts, and dropped for the session if the LMS rejects it.
+      if (q.description && (ver === '2004' || desc12 !== false)) {
+        var ok = set(p + 'description', String(q.description).slice(0, 250));
+        if (ver === '1.2') desc12 = String(ok) === 'true' || ok === true;
+      }
       if (res) set(p + 'result', res);
       if (q.latencyMs !== undefined) set(p + 'latency', ver === '1.2' ? time12(q.latencyMs) : time04(q.latencyMs));
       commit();

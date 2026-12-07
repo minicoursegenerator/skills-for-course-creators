@@ -27,7 +27,7 @@ Guard calls with `if (window.ScormRT)` only if the same HTML is also used outsid
 ScormRT.interaction({
   id: 'q3',                       // unique per question; letters, digits, - _ . :
   type: 'choice',                 // choice | true-false | fill-in | matching | sequencing | numeric | likert | performance | other
-  description: 'Which extinguisher is safe on electrical fires?',   // SCORM 2004 only
+  description: 'Which extinguisher is safe on electrical fires?',   // the question text, see below
   response: 'c',                  // or an array for multi-select: ['a', 'c']
   correct: 'c',                   // optional
   result: true,                   // true / false, or 'correct' | 'incorrect' | 'neutral'
@@ -42,6 +42,10 @@ The runtime handles the parts that differ between versions:
 - It maps 2004-only types such as `other` to a 1.2 type.
 
 It also keeps its own interaction counter, so hosts that report `cmi.interactions._count` as `0` do not overwrite earlier answers.
+
+Always pass `description`. SCORM 2004 stores it as the question text. SCORM 1.2 has no such element, but some hosts, including Mini Course Generator, accept it anyway and show it as the question in the learner's answer report. So the runtime offers it once in 1.2. If the LMS rejects it, the runtime stops sending it for the rest of the session; the test player shows that case as a warning, not an error.
+
+The runtime sends the parts of an interaction in a fixed order: id, type, time, correct answer, response, description, result. Hosts that record a row every time a response or result is set, holding the values from before the call, then get exactly one complete row per question.
 
 ## Patterns
 
