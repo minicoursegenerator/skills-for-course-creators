@@ -56,6 +56,14 @@ retrieval-practice-generator
 - First party: false
 - Install: claude plugin install https://github.com/GarethManning/education-agent-skills
 
+socratic-tutor
+- Source: https://github.com/janestreet/agent_skills/tree/master/socratic-tutor
+- Owner: janestreet
+- Summary: Tutor a learner to mastery with the Socratic method, using a diagnostic, a 0-5 skill map, one question at a time, spaced review, and a final assessment.
+- Audience: learner, educator, trainer, course creator
+- License: MIT
+- First party: false
+
 ## Course assets
 
 docx
@@ -125,6 +133,32 @@ k12-lesson-planning
 - First party: false
 - Install: npx skills add learning-commons-org/agent-skills
 
+educator-toolkit
+- Source: https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit
+- Owner: GarethManning
+- Summary: Install 152 research-grounded educator skills as one plugin for lesson design, assessment, inclusion, literacy, AI literacy, and professional learning, loaded on demand through eight topic routers.
+- Audience: educator, instructional designer, trainer, L&D
+- License: CC-BY-SA-4.0
+- First party: false
+
+text-to-speech
+- Source: https://github.com/elevenlabs/skills/tree/main/text-to-speech
+- Owner: elevenlabs
+- Summary: Generate lesson narration and voiceovers in 90+ languages with ElevenLabs voices for narrated slides, audio lessons, and accessible course versions.
+- Audience: course creator, instructional designer, trainer
+- License: MIT
+- First party: false
+- Install: npx skills add elevenlabs/skills
+
+scientific-slides
+- Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-slides
+- Owner: K-Dense-AI
+- Summary: Build lecture and seminar slide decks for science courses in PowerPoint or LaTeX Beamer, with slide structure, timing guidance, and visual validation.
+- Audience: educator, researcher, trainer
+- License: MIT
+- First party: false
+- Install: npx skills add K-Dense-AI/scientific-agent-skills
+
 ## Research and source material
 
 content-research-writer
@@ -175,6 +209,23 @@ x-twitter-scraper
 - License: MIT
 - First party: false
 - Install: npx skills add Xquik-dev/x-twitter-scraper
+
+transcribe
+- Source: https://github.com/openai/skills/tree/main/skills/.curated/transcribe
+- Owner: openai
+- Summary: Transcribe recorded lectures, webinars, and subject-matter expert interviews with speaker labels so the text can become lessons, notes, and quizzes.
+- Audience: instructional designer, course creator, L&D
+- License: Apache-2.0
+- First party: false
+
+literature-review
+- Source: https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/literature-review
+- Owner: K-Dense-AI
+- Summary: Run systematic, scoping, or narrative literature reviews across PubMed, arXiv, Semantic Scholar, and other sources, with citation checks, to ground science and health course content in current evidence.
+- Audience: researcher, instructional designer, educator
+- License: MIT
+- First party: false
+- Install: npx skills add K-Dense-AI/scientific-agent-skills
 
 ## Training analysis
 
@@ -235,6 +286,22 @@ kling-ai
 - Summary: Plan storyboards and generate illustrative lesson images, short scenario videos, and reusable character Elements through the official Kling AI MCP skill (China region available in klingai-tech/claude-plugin-cn).
 - Audience: course creator, instructional designer, trainer
 - License: MIT
+- First party: false
+
+obsidian-visual-skills
+- Source: https://github.com/axtonliu/axton-obsidian-visual-skills
+- Owner: axtonliu
+- Summary: Generate Excalidraw diagrams, Mermaid charts, and Obsidian Canvas maps from text for concept maps, process flows, and lesson visuals.
+- Audience: educator, instructional designer, course creator
+- License: MIT
+- First party: false
+
+canva-skills
+- Source: https://github.com/canva-sdks/canva-skills
+- Owner: canva-sdks
+- Summary: Bulk-create, autofill, resize, and brand-check Canva designs through the official Canva connector for certificates, worksheets, course thumbnails, and promo visuals.
+- Audience: course creator, L&D, instructional designer
+- License: Apache-2.0
 - First party: false
 
 ## Delivery and productivity

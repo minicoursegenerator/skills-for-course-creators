@@ -28,12 +28,12 @@ npx skills add minicoursegenerator/edu-role-play
 
 ## How to choose a skill
 
-- Create: use `docx`, `pptx`, `xlsx`, `canvas-design`, `hyperframes`, or `edu-role-play` when you need a finished learning asset.
-- Design: use `backwards-design-unit-planner`, `k12-lesson-planning`, or `criterion-referenced-rubric-generator` when you are planning the unit, lesson, or assessment before producing assets.
-- Research: use `content-research-writer`, `deep-research`, `youtube-full`, `youtube-transcript`, `notebooklm-skill`, or `x-twitter-scraper` when source material needs to be gathered, summarized, or grounded.
+- Create: use `docx`, `pptx`, `xlsx`, `scientific-slides`, `canvas-design`, `hyperframes`, `text-to-speech`, or `edu-role-play` when you need a finished learning asset.
+- Design: use `educator-toolkit`, `backwards-design-unit-planner`, `k12-lesson-planning`, or `criterion-referenced-rubric-generator` when you are planning the unit, lesson, or assessment before producing assets.
+- Research: use `content-research-writer`, `deep-research`, `youtube-full`, `youtube-transcript`, `transcribe`, `literature-review`, `notebooklm-skill`, or `x-twitter-scraper` when source material needs to be gathered, summarized, or grounded.
 - Convert: use `pdf`, `docx`, `pptx`, `xlsx`, or `markdown-to-epub-converter` when you need to move between source formats and learner-ready formats.
-- Visualize: use `d3js-visualization`, `canvas-design`, `image-enhancer`, or `kling-ai` for charts, diagrams, visuals, and presentation polish.
-- Practice: use `edu-role-play` for learner-vs-AI scenario practice with objectives and scoring, or `retrieval-practice-generator` for quiz starters and low-stakes recall activities.
+- Visualize: use `d3js-visualization`, `obsidian-visual-skills`, `canvas-design`, `canva-skills`, `image-enhancer`, or `kling-ai` for charts, diagrams, visuals, and presentation polish.
+- Practice: use `edu-role-play` for learner-vs-AI scenario practice with objectives and scoring, `socratic-tutor` for question-led tutoring to mastery, or `retrieval-practice-generator` for quiz starters and low-stakes recall activities.
 - Analyze: use `meeting-insights-analyzer` for transcripts from trainings, coaching sessions, stakeholder interviews, or team meetings.
 - Publish: use `google-workspace-skills`, `file-organizer`, and Mini Course Generator to organize assets, collaborate, and deliver courses.
 - Check: use `accessibility-skills` to review alt text, captions, contrast, and plain language before a course goes out.
@@ -61,6 +61,7 @@ The machine-readable source for this list is [`catalog.yml`](catalog.yml). A gen
 | --- | --- | --- |
 | [`edu-role-play`](skills/edu-role-play) | L&D, instructional designer, educator | Build scenario-based practice with AI personas, measurable objectives, and rubric scoring. |
 | [`retrieval-practice-generator`](https://github.com/GarethManning/education-agent-skills/tree/main/skills/memory-learning-science/retrieval-practice-generator) | educator, instructional designer, trainer | Generate retrieval practice questions at varied difficulty for quiz starters and revision activities. |
+| [`socratic-tutor`](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) | learner, educator, trainer, course creator | Tutor a learner to mastery with the Socratic method, using a diagnostic, a 0-5 skill map, one question at a time, spaced review, and a final assessment. |
 
 ### Course assets
 
@@ -74,6 +75,9 @@ The machine-readable source for this list is [`catalog.yml`](catalog.yml). A gen
 | [`backwards-design-unit-planner`](https://github.com/GarethManning/education-agent-skills/tree/main/skills/curriculum-assessment/backwards-design-unit-planner) | instructional designer, educator, course creator | Plan a unit backwards from desired outcomes through assessment evidence to learning activities. |
 | [`criterion-referenced-rubric-generator`](https://github.com/GarethManning/education-agent-skills/tree/main/skills/curriculum-assessment/criterion-referenced-rubric-generator) | instructional designer, trainer, L&D | Generate criterion-referenced rubrics with descriptive performance levels for a task or objective. |
 | [`k12-lesson-planning`](https://github.com/learning-commons-org/agent-skills/tree/main/skills/k12-lesson-planning) | educator, instructional designer | Build a standards-aligned lesson plan with student-facing materials and an observation template. |
+| [`educator-toolkit`](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit) | educator, instructional designer, trainer, L&D | Install 152 research-grounded educator skills as one plugin for lesson design, assessment, inclusion, literacy, AI literacy, and professional learning, loaded on demand through eight topic routers. |
+| [`text-to-speech`](https://github.com/elevenlabs/skills/tree/main/text-to-speech) | course creator, instructional designer, trainer | Generate lesson narration and voiceovers in 90+ languages with ElevenLabs voices for narrated slides, audio lessons, and accessible course versions. |
+| [`scientific-slides`](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-slides) | educator, researcher, trainer | Build lecture and seminar slide decks for science courses in PowerPoint or LaTeX Beamer, with slide structure, timing guidance, and visual validation. |
 
 ### Research and source material
 
@@ -85,6 +89,8 @@ The machine-readable source for this list is [`catalog.yml`](catalog.yml). A gen
 | [`youtube-transcript`](https://github.com/tubeagentkit/youtube-transcript-skills) | educator, course creator, researcher | Fetch YouTube transcripts in any caption language a video offers, with timestamps, plus playlist and channel video lists, to turn lectures and tutorials into lessons, notes, and quizzes. |
 | [`notebooklm-skill`](https://github.com/PleasePrompto/notebooklm-skill) | L&D, researcher, educator | Query NotebookLM notebooks for source-grounded answers from uploaded documents. |
 | [`x-twitter-scraper`](https://github.com/Xquik-dev/x-twitter-scraper) | course creator, instructional designer, L&D | Gather public X posts, profile context, and media references as source material for lessons and training feedback. |
+| [`transcribe`](https://github.com/openai/skills/tree/main/skills/.curated/transcribe) | instructional designer, course creator, L&D | Transcribe recorded lectures, webinars, and subject-matter expert interviews with speaker labels so the text can become lessons, notes, and quizzes. |
+| [`literature-review`](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/literature-review) | researcher, instructional designer, educator | Run systematic, scoping, or narrative literature reviews across PubMed, arXiv, Semantic Scholar, and other sources, with citation checks, to ground science and health course content in current evidence. |
 
 ### Training analysis
 
@@ -102,6 +108,8 @@ The machine-readable source for this list is [`catalog.yml`](catalog.yml). A gen
 | [`image-enhancer`](https://github.com/skillcreatorai/Awesome-Agent-Skills) | course creator, trainer | Improve screenshots and rough visuals before placing them into lessons or slides. |
 | [`brand-guidelines`](https://github.com/anthropics/skills/tree/main/skills/brand-guidelines) | course creator, instructional designer, L&D | Apply one brand system across decks, handouts, and course visuals so assets stay consistent. |
 | [`kling-ai`](https://github.com/klingai-tech/claude-plugin/tree/main/skills/kling-ai) | course creator, instructional designer, trainer | Plan storyboards and generate illustrative lesson images, short scenario videos, and reusable character Elements through the official Kling AI MCP skill (China region available in [`klingai-tech/claude-plugin-cn`](https://github.com/klingai-tech/claude-plugin-cn)). |
+| [`obsidian-visual-skills`](https://github.com/axtonliu/axton-obsidian-visual-skills) | educator, instructional designer, course creator | Generate Excalidraw diagrams, Mermaid charts, and Obsidian Canvas maps from text for concept maps, process flows, and lesson visuals. |
+| [`canva-skills`](https://github.com/canva-sdks/canva-skills) | course creator, L&D, instructional designer | Bulk-create, autofill, resize, and brand-check Canva designs through the official Canva connector for certificates, worksheets, course thumbnails, and promo visuals. |
 
 ### Delivery and productivity
 
