@@ -36,6 +36,10 @@ Important keywords:
 - assessment design
 - rubric generation
 - retrieval practice
+- Socratic tutoring
+- course narration and text-to-speech
+- lecture transcription
+- concept maps and diagrams
 - learning science
 - accessibility
 - Mini Course Generator

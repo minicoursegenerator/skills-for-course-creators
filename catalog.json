@@ -3,7 +3,7 @@
   "description": "Curated AI agent skills, Claude skills, ChatGPT workflows, and Codex skills for course creators, educators, instructional designers, L&D teams, trainers, and learning operations teams.",
   "canonical_url": "https://github.com/minicoursegenerator/skills-for-course-creators",
   "maintainer": "Mini Course Generator",
-  "updated_at": "2026-08-27",
+  "updated_at": "2026-12-07",
   "audience": [
     "course creator",
     "educator",
@@ -31,6 +31,10 @@
     "assessment design",
     "rubric generation",
     "retrieval practice",
+    "Socratic tutoring",
+    "course narration",
+    "lecture transcription",
+    "concept maps",
     "learning science",
     "accessibility",
     "WCAG",
@@ -68,6 +72,21 @@
       "license": "CC-BY-SA-4.0",
       "first_party": false,
       "install": "claude plugin install https://github.com/GarethManning/education-agent-skills"
+    },
+    {
+      "name": "socratic-tutor",
+      "category": "interactive-practice",
+      "url": "https://github.com/janestreet/agent_skills/tree/master/socratic-tutor",
+      "owner": "janestreet",
+      "summary": "Tutor a learner to mastery with the Socratic method, using a diagnostic, a 0-5 skill map, one question at a time, spaced review, and a final assessment.",
+      "audience": [
+        "learner",
+        "educator",
+        "trainer",
+        "course creator"
+      ],
+      "license": "MIT",
+      "first_party": false
     },
     {
       "name": "docx",
@@ -179,6 +198,51 @@
       "install": "npx skills add learning-commons-org/agent-skills"
     },
     {
+      "name": "educator-toolkit",
+      "category": "course-assets",
+      "url": "https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit",
+      "owner": "GarethManning",
+      "summary": "Install 152 research-grounded educator skills as one plugin for lesson design, assessment, inclusion, literacy, AI literacy, and professional learning, loaded on demand through eight topic routers.",
+      "audience": [
+        "educator",
+        "instructional designer",
+        "trainer",
+        "L&D"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "first_party": false
+    },
+    {
+      "name": "text-to-speech",
+      "category": "course-assets",
+      "url": "https://github.com/elevenlabs/skills/tree/main/text-to-speech",
+      "owner": "elevenlabs",
+      "summary": "Generate lesson narration and voiceovers in 90+ languages with ElevenLabs voices for narrated slides, audio lessons, and accessible course versions.",
+      "audience": [
+        "course creator",
+        "instructional designer",
+        "trainer"
+      ],
+      "license": "MIT",
+      "first_party": false,
+      "install": "npx skills add elevenlabs/skills"
+    },
+    {
+      "name": "scientific-slides",
+      "category": "course-assets",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-slides",
+      "owner": "K-Dense-AI",
+      "summary": "Build lecture and seminar slide decks for science courses in PowerPoint or LaTeX Beamer, with slide structure, timing guidance, and visual validation.",
+      "audience": [
+        "educator",
+        "researcher",
+        "trainer"
+      ],
+      "license": "MIT",
+      "first_party": false,
+      "install": "npx skills add K-Dense-AI/scientific-agent-skills"
+    },
+    {
       "name": "content-research-writer",
       "category": "research-source-material",
       "url": "https://github.com/ComposioHQ/awesome-claude-skills",
@@ -260,6 +324,35 @@
       "license": "MIT",
       "first_party": false,
       "install": "npx skills add Xquik-dev/x-twitter-scraper"
+    },
+    {
+      "name": "transcribe",
+      "category": "research-source-material",
+      "url": "https://github.com/openai/skills/tree/main/skills/.curated/transcribe",
+      "owner": "openai",
+      "summary": "Transcribe recorded lectures, webinars, and subject-matter expert interviews with speaker labels so the text can become lessons, notes, and quizzes.",
+      "audience": [
+        "instructional designer",
+        "course creator",
+        "L&D"
+      ],
+      "license": "Apache-2.0",
+      "first_party": false
+    },
+    {
+      "name": "literature-review",
+      "category": "research-source-material",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/literature-review",
+      "owner": "K-Dense-AI",
+      "summary": "Run systematic, scoping, or narrative literature reviews across PubMed, arXiv, Semantic Scholar, and other sources, with citation checks, to ground science and health course content in current evidence.",
+      "audience": [
+        "researcher",
+        "instructional designer",
+        "educator"
+      ],
+      "license": "MIT",
+      "first_party": false,
+      "install": "npx skills add K-Dense-AI/scientific-agent-skills"
     },
     {
       "name": "meeting-insights-analyzer",
@@ -355,6 +448,34 @@
         "trainer"
       ],
       "license": "MIT",
+      "first_party": false
+    },
+    {
+      "name": "obsidian-visual-skills",
+      "category": "visual-learning",
+      "url": "https://github.com/axtonliu/axton-obsidian-visual-skills",
+      "owner": "axtonliu",
+      "summary": "Generate Excalidraw diagrams, Mermaid charts, and Obsidian Canvas maps from text for concept maps, process flows, and lesson visuals.",
+      "audience": [
+        "educator",
+        "instructional designer",
+        "course creator"
+      ],
+      "license": "MIT",
+      "first_party": false
+    },
+    {
+      "name": "canva-skills",
+      "category": "visual-learning",
+      "url": "https://github.com/canva-sdks/canva-skills",
+      "owner": "canva-sdks",
+      "summary": "Bulk-create, autofill, resize, and brand-check Canva designs through the official Canva connector for certificates, worksheets, course thumbnails, and promo visuals.",
+      "audience": [
+        "course creator",
+        "L&D",
+        "instructional designer"
+      ],
+      "license": "Apache-2.0",
       "first_party": false
     },
     {
