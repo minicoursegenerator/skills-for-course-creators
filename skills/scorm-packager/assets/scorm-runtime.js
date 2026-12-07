@@ -113,7 +113,9 @@
     var d = new Date();
     return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
   }
-  function timestamp04() { return new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'); }
+  // SCORM 2004 allows a time zone only after fractional seconds (1 or 2 digits): 12:00:03.25Z.
+  // Without them, strict LMSs reject the value (SCORM Cloud: 406).
+  function timestamp04() { return new Date().toISOString().replace(/(\.\d{2})\d*Z$/, '$1Z'); }
 
   /* status: 'incomplete' | 'completed' | 'passed' | 'failed' */
   function setStatus(s) {
@@ -201,18 +203,63 @@
       if (ver === '1.2' && (type === 'other' || type === 'long-fill-in')) type = type === 'other' ? 'performance' : 'fill-in';
       var sep = ver === '1.2' ? ',' : '[,]';
       function fmt(v) { return Array.isArray(v) ? v.join(sep) : String(v === undefined ? '' : v); }
+      function clip(s) { return ver === '1.2' && type === 'fill-in' ? s.slice(0, 255) : s; }
+      function tf(v) {
+        if (v === undefined) return undefined;
+        var s = String(v).toLowerCase();
+        if (v === true || /^(true|t|yes|y|1)$/.test(s)) return ver === '1.2' ? 't' : 'true';
+        if (v === false || /^(false|f|no|n|0)$/.test(s)) return ver === '1.2' ? 'f' : 'false';
+        return null;
+      }
+      function pairs04(v) {  // 'a.1' -> 'a[.]1'
+        if (v === undefined) return v;
+        var conv = function (x) { x = String(x); return x.indexOf('[.]') < 0 ? x.replace('.', '[.]') : x; };
+        return Array.isArray(v) ? v.map(conv) : conv(v);
+      }
+      function fits(t, v) {
+        if (v === undefined) return true;
+        var vals = (Array.isArray(v) ? v : [v]).map(String);
+        var id12 = /^[0-9a-z]$/, id04 = /^[\w.:\/-]{1,250}$/, num = /^-?\d+(\.\d+)?$/;
+        var re = ver === '1.2'
+          ? { 'choice': id12, 'sequencing': id12, 'likert': id12, 'true-false': /^[01tf]$/,
+              'matching': /^[0-9a-z]\.[0-9a-z]$/, 'numeric': num }[t]
+          : { 'choice': id04, 'sequencing': id04, 'likert': id04, 'true-false': /^(true|false)$/,
+              'matching': /^[\w.:\/-]+\[\.\][\w.:\/-]+$/, 'numeric': /^(-?\d+(\.\d+)?)?(\[:\](-?\d+(\.\d+)?)?)?$/ }[t];
+        if (!re) return true;  // fill-in, performance, long-fill-in: any text
+        if ((t === 'true-false' || t === 'numeric' || t === 'likert') && vals.length > 1) return false;
+        for (var i = 0; i < vals.length; i++) if (!re.test(vals[i])) return false;
+        return vals.length > 0;
+      }
       var res = q.result;
       if (res === true) res = 'correct';
       if (res === false) res = ver === '1.2' ? 'wrong' : 'incorrect';
       if (ver === '1.2' && res === 'incorrect') res = 'wrong';
       if (ver === '2004' && res === 'wrong') res = 'incorrect';
 
+      // Answers must match the format of the interaction type, or strict LMSs (SCORM Cloud
+      // among them) reject them with error 405 and the question drops out of their reports.
+      // True/false answers are converted; anything else that does not fit is sent as fill-in,
+      // which takes any text, so the answer is still recorded.
+      var resp = q.response === '' ? undefined : q.response, corr = q.correct;  // '' = not answered
+      if (type === 'true-false') {
+        var r2 = tf(resp), c2 = tf(corr);
+        if (r2 === null || c2 === null) type = 'fill-in';
+        else { resp = r2; corr = c2; }
+      }
+      if (ver === '2004' && type === 'matching') { resp = pairs04(resp); corr = pairs04(corr); }
+      // A SCORM 2004 numeric key is a range, min[:]max; a single number means an exact answer.
+      if (ver === '2004' && type === 'numeric' && corr !== undefined && String(corr).indexOf('[:]') < 0) corr = corr + '[:]' + corr;
+      if (!fits(type, resp) || !fits(type, corr)) {
+        log('interaction', q.id, ': answers do not fit type "' + type + '", sending as fill-in');
+        type = 'fill-in';
+      }
+
       set(p + 'id', String(q.id || 'q' + (n + 1)).replace(/[^\w.:-]/g, '_').slice(0, 250));
       set(p + 'type', type);
       if (ver === '2004') set(p + 'timestamp', timestamp04());
       else set(p + 'time', timestamp12());
-      if (q.correct !== undefined) set(p + 'correct_responses.0.pattern', fmt(q.correct));
-      if (q.response !== undefined) set(p + (ver === '1.2' ? 'student_response' : 'learner_response'), fmt(q.response));
+      if (corr !== undefined) set(p + 'correct_responses.0.pattern', clip(fmt(corr)));
+      if (resp !== undefined) set(p + (ver === '1.2' ? 'student_response' : 'learner_response'), clip(fmt(resp)));
       // The question text goes between the response and the result on purpose. Some hosts
       // (Mini Course Generator among them) record one answer row each time a response or a
       // result is set, holding the values from before that call. In this order the response
