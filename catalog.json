@@ -35,6 +35,8 @@
     "course narration",
     "lecture transcription",
     "concept maps",
+    "SCORM packaging",
+    "LMS upload",
     "learning science",
     "accessibility",
     "WCAG",
@@ -477,6 +479,23 @@
       ],
       "license": "Apache-2.0",
       "first_party": false
+    },
+    {
+      "name": "scorm-packager",
+      "category": "delivery-productivity",
+      "url": "https://github.com/minicoursegenerator/scorm-packager",
+      "local_path": "skills/scorm-packager",
+      "owner": "minicoursegenerator",
+      "summary": "Package HTML lessons, quizzes, and simulations as SCORM 1.2 or 2004 zips with completion, score, and answer tracking, check existing packages, and preview them in a local test LMS before upload.",
+      "audience": [
+        "instructional designer",
+        "L&D",
+        "course creator",
+        "learning operations"
+      ],
+      "license": "MIT",
+      "first_party": true,
+      "install": "npx skills add minicoursegenerator/scorm-packager"
     },
     {
       "name": "accessibility-skills",

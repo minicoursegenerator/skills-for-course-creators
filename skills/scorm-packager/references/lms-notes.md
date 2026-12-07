@@ -1,0 +1,41 @@
+# LMS notes and troubleshooting
+
+## Symptoms and causes
+
+| Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| "Invalid package", "manifest not found" | `imsmanifest.xml` is in a folder inside the zip. | Zip the folder's contents, not the folder. `check` reports this. |
+| Upload works, launch shows 404 or a blank frame | The launch file in the manifest does not exist, or its case differs from the real file name. | Run `check` and fix the reported path. |
+| Blank screen, but it works when opened locally | One of: an asset loaded from a CDN that the LMS network blocks; a root-absolute path (`/css/x.css`); a script that throws before rendering; a global `API` variable that replaced the host's API object. | Bundle assets locally and use relative paths. Render before talking to the LMS. Rename the global. |
+| Content shows a loading state forever, nothing visible | The stage is sized with a `height: 100%` chain, and the host iframe or injected CSS forces `height: auto`. | Give the stage an explicit height, such as `min-height: 100vh` or a fixed pixel height. Do not rely on `html, body { height: 100% }` alone. |
+| Never marked complete | One of: no `sco` resource; content never sets a status; with the manual rule, the end-of-activity call is never reached; the session is never closed. | Use `--runtime`. Check that `complete()` or `score()` runs. Confirm in `preview`. |
+| Marked failed even with a perfect score (SCORM 1.2) | The score was reported on its own scale, such as 9 of 10, while the LMS compares `score.raw` with a 0-100 mastery score. | `ScormRT.score()` already reports a percentage. If you write `cmi.core.score.raw` by hand, send 0-100. |
+| Answers overwrite each other in reports | The content indexes interactions by `cmi.interactions._count`, and the host always returns 0. | Use `ScormRT.interaction()`. It keeps its own counter. |
+| Progress is lost between visits | The host does not persist `suspend_data`, or the data is over the 4,096-character SCORM 1.2 limit. | Keep state small. `save()` also writes to `localStorage`, so resume works on the same device even without the host's help. |
+| Two different courses overwrite each other in the LMS | Both manifests use the same identifier, often one copied from a template. | Repackage. `package` creates a unique identifier from the title. |
+
+## Version choice
+
+- **SCORM 1.2** is accepted by virtually every LMS. Use it unless there is a reason not to.
+- **SCORM 2004 (4th Edition)** adds separate completion and success status, scaled scores, interaction descriptions, and a larger `suspend_data` limit. Some older LMSs only partly support it.
+- If a client says "SCORM" without a version, ship 1.2.
+
+## Platform notes
+
+- **SCORM Cloud** (free tier at cloud.scorm.com) is the reference player. If a package works there, the remaining problems are LMS-specific. Use it as the final check for strict clients.
+- **Moodle:** upload through the SCORM package activity. Status display follows the activity's "Grading method" and "Completion" settings, which can override what the package reports.
+- **Canvas:** SCORM import depends on the institution's SCORM tool. It often creates an assignment, so set the points to match the passing score.
+- **Mini Course Generator:**
+  - SCORM packages go into a lesson as a SCORM block, and each learner's interaction answers appear in the learner's answer sheet.
+  - The player exposes the 1.2 and 2004 APIs at the same time, which is why the runtime prefers the version in `data-scorm-version`.
+  - The player resizes the iframe from `postMessage({ type: 'scorm-height', height }, '*')` messages sent to `window.top`, so short activities can avoid empty space by posting their content height.
+  - Each launch starts with a fresh SCORM data model, so use `save()` and `load()` for resume.
+- **Large media:** many LMSs cap uploads at 100-500 MB. Host long videos on a streaming platform and embed them, instead of putting MP4s in the zip.
+
+## Manual zip, if you cannot run the script
+
+```bash
+cd course-folder && zip -r -X ../course.zip . -x ".*" -x "__MACOSX/*"
+```
+
+The manifest must already be at the top of `course-folder`. On macOS, do not use Finder's "Compress": it adds `__MACOSX` entries and zips the folder itself.

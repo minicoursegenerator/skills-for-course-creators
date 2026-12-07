@@ -1,0 +1,109 @@
+# Tracking with ScormRT
+
+`--runtime` adds `scorm-runtime.js` to the package and a `<script>` tag at the top of the launch page. The script defines one global, `ScormRT`. Every method is safe to call when there is no LMS (a plain browser tab, a local preview). In that case the method does nothing, or for `save()` and `load()`, falls back to `localStorage`.
+
+Guard calls with `if (window.ScormRT)` only if the same HTML is also used outside the package.
+
+## Methods
+
+| Call | What the LMS receives |
+| --- | --- |
+| `ScormRT.complete()` | Completed. Does not overwrite passed or failed. |
+| `ScormRT.score(raw, min = 0, max = 100)` | The score. With `--mastery`, also passed or failed. Returns the percentage. |
+| `ScormRT.pass()` / `ScormRT.fail()` | Passed or failed, set explicitly. |
+| `ScormRT.interaction({...})` | One question or task. See below. |
+| `ScormRT.bookmark(where)` / `ScormRT.resumeLocation()` | Saves and reads a position, such as a slide number. |
+| `ScormRT.save(obj)` / `ScormRT.load()` | Saves and reads resumable state as JSON. Keep it under 4,096 characters for SCORM 1.2. |
+| `ScormRT.learner()` | `{ id, name }` from the LMS, or `null`. |
+| `ScormRT.connected`, `ScormRT.version` | Whether an LMS was found, and which version (`'1.2'` or `'2004'`). |
+| `ScormRT.get(key)`, `ScormRT.set(key, value)`, `ScormRT.commit()` | Raw data model access for anything else. |
+| `ScormRT.finish()` | Sends the session time and closes the session. Runs automatically when the page unloads. |
+
+`score()` in SCORM 1.2 always reports a 0-100 percentage. This is because 1.2 LMSs compare `score.raw` directly with the manifest's mastery score, so 7 out of 10 is sent as 70. SCORM 2004 receives the raw score, the range, and `score.scaled`.
+
+### interaction()
+
+```js
+ScormRT.interaction({
+  id: 'q3',                       // unique per question; letters, digits, - _ . :
+  type: 'choice',                 // choice | true-false | fill-in | matching | sequencing | numeric | likert | performance | other
+  description: 'Which extinguisher is safe on electrical fires?',   // SCORM 2004 only
+  response: 'c',                  // or an array for multi-select: ['a', 'c']
+  correct: 'c',                   // optional
+  result: true,                   // true / false, or 'correct' | 'incorrect' | 'neutral'
+  latencyMs: 8200                 // optional: time spent on the question
+});
+```
+
+The runtime handles the parts that differ between versions:
+
+- It writes `result: false` as `wrong` in SCORM 1.2 and as `incorrect` in 2004.
+- It joins arrays with the separator for the version in use.
+- It maps 2004-only types such as `other` to a 1.2 type.
+
+It also keeps its own interaction counter, so hosts that report `cmi.interactions._count` as `0` do not overwrite earlier answers.
+
+## Patterns
+
+### Quiz with a passing score
+
+Package with `--completion manual --mastery 80`.
+
+```js
+function submitQuiz(questions) {               // [{ id, prompt, answer, correct }]
+  let right = 0;
+  questions.forEach(q => {
+    const ok = q.answer === q.correct;
+    if (ok) right++;
+    ScormRT.interaction({ id: q.id, type: 'choice', description: q.prompt, response: q.answer, correct: q.correct, result: ok });
+  });
+  ScormRT.score(right, 0, questions.length);   // sets passed or failed from --mastery
+}
+```
+
+### Slide deck or reading: complete at the end, resume where they left off
+
+Package with `--completion manual`.
+
+```js
+let slide = Number(ScormRT.resumeLocation()) || 0;
+show(slide);
+function go(n) {
+  slide = n;
+  show(n);
+  ScormRT.bookmark(n);
+  if (n === lastSlide) ScormRT.complete();
+}
+```
+
+### Scenario or simulation with saved progress
+
+```js
+const state = ScormRT.load() || { step: 0, choices: [] };
+function choose(optionId) {
+  state.choices.push(optionId);
+  state.step++;
+  ScormRT.save(state);                                   // short IDs, not text
+  if (state.step === totalSteps) ScormRT.score(points(state), 0, maxPoints);
+}
+```
+
+### Passive content, such as a video page or a reference sheet
+
+Package with the default `--completion launch` and no code at all. The learner is marked completed when the page opens.
+
+## Configuring the script tag
+
+`package` writes the attributes for you. Edit them by hand only when you have added the runtime yourself:
+
+```html
+<script src="scorm-runtime.js" data-scorm-version="1.2" data-completion="manual" data-mastery="80"></script>
+```
+
+| Attribute | Values |
+| --- | --- |
+| `data-scorm-version` | `1.2` or `2004`. This is the API to prefer when the host exposes both. |
+| `data-completion` | `launch` (default) or `manual`. |
+| `data-mastery` | A passing percentage, 0-100. |
+| `data-storage-key` | The `localStorage` key for the `save()` fallback. Defaults to the page path. |
+| `data-debug` | Logs every LMS call to the console. |
