@@ -100,6 +100,17 @@
     Object.keys(store).forEach(function (k) { var m = re.exec(k); if (m) max = Math.max(max, +m[1]); });
     return String(max + 1);
   }
+  function answerFits(is12, type, val) {
+    var id12 = /^[0-9a-z]$/, id04 = /^[\w.:\/-]{1,250}$/, num = /^-?\d+(\.\d+)?$/;
+    var re = is12
+      ? { 'choice': id12, 'sequencing': id12, 'likert': id12, 'true-false': /^[01tf]$/, 'matching': /^[0-9a-z]\.[0-9a-z]$/, 'numeric': num }[type]
+      : { 'choice': id04, 'sequencing': id04, 'likert': id04, 'true-false': /^(true|false)$/, 'matching': /^[\w.:\/-]+\[\.\][\w.:\/-]+$/,
+          'numeric': /^(-?\d+(\.\d+)?)?(\[:\](-?\d+(\.\d+)?)?)?$/ }[type];
+    if (!re || val === '') return true;
+    var vals = val.split(is12 ? ',' : '[,]');
+    if ((type === 'true-false' || type === 'numeric' || type === 'likert') && vals.length > 1) return false;
+    return vals.every(function (x) { return re.test(x); });
+  }
   var READ_ONLY_12 = /^cmi\.core\.(student_id|student_name|credit|entry|total_time|lesson_mode)$|_count$|_children$/;
   var READ_ONLY_04 = /^cmi\.(learner_id|learner_name|credit|entry|total_time|mode|launch_data|scaled_passing_score)$|_count$|_children$/;
 
@@ -145,6 +156,21 @@
         lastError = '401'; expected = true; return 'false';
       }
       if (!is12 && /^cmi\.core\./.test(k)) { lastError = '401'; line('warn', 'SCORM 1.2 key sent to a 2004 API: ' + k); return 'false'; }
+      if (/^cmi\.interactions\.\d+\.(time|timestamp)$/.test(k) && !(is12
+          ? /^\d{2}:\d{2}:\d{2}(\.\d{1,2})?$/
+          : /^\d{4}(-\d{2}(-\d{2}(T\d{2}(:\d{2}(:\d{2}(\.\d{1,2}(Z|[+-]\d{2}(:\d{2})?)?)?)?)?)?)?)?$/).test(String(val))) {
+        lastError = is12 ? '405' : '406';
+        line('warn', k + ' = ' + JSON.stringify(String(val)) + ' is not a valid ' + (is12 ? 'CMITime (hh:mm:ss)' : 'SCORM 2004 time (a time zone needs fractional seconds before it: 12:00:03.25Z)'));
+        return 'false';
+      }
+      var im = /^cmi\.interactions\.(\d+)\.(student_response|learner_response|correct_responses\.\d+\.pattern)$/.exec(k);
+      if (im && !answerFits(is12, store['cmi.interactions.' + im[1] + '.type'], String(val))) {
+        // Strict LMSs (SCORM Cloud) reject answers that do not match the interaction type.
+        lastError = is12 ? '405' : '406';
+        line('warn', k + ' = ' + JSON.stringify(String(val)) + ' does not match type "' + store['cmi.interactions.' + im[1] + '.type'] +
+          '". ' + (is12 ? 'SCORM 1.2 choice, likert and sequencing answers are single characters a-z or 0-9; true-false is t or f.' : 'SCORM 2004 true-false is true or false; choice ids have no spaces.'));
+        return 'false';
+      }
       if (k === 'cmi.suspend_data' && String(val).length > (is12 ? 4096 : 64000)) {
         line('warn', 'suspend_data is ' + String(val).length + ' characters, over the ' + (is12 ? '4,096' : '64,000') + ' limit');
       }
@@ -168,7 +194,7 @@
       };
     }
     var err = function () { return lastError; };
-    var str = function (c) { return { '0': 'No error', '101': 'General exception', '103': 'Already initialized', '112': 'Termination before initialization', '122': 'Retrieve before initialization', '132': 'Store before initialization', '142': 'Commit before initialization', '201': 'Invalid argument', '301': 'Not initialized', '401': 'Not implemented / undefined element', '403': 'Element is read only', '404': 'Element is read only' }[c] || 'Unknown error'; };
+    var str = function (c) { return { '0': 'No error', '101': 'General exception', '103': 'Already initialized', '112': 'Termination before initialization', '122': 'Retrieve before initialization', '132': 'Store before initialization', '142': 'Commit before initialization', '201': 'Invalid argument', '301': 'Not initialized', '401': 'Not implemented / undefined element', '403': 'Element is read only', '404': 'Element is read only', '405': 'Incorrect data type', '406': 'Data model element type mismatch' }[c] || 'Unknown error'; };
     if (is12) return { LMSInitialize: wrap('LMSInitialize', init), LMSFinish: wrap('LMSFinish', finish), LMSGetValue: wrap('LMSGetValue', getv), LMSSetValue: wrap('LMSSetValue', setv), LMSCommit: wrap('LMSCommit', commit), LMSGetLastError: err, LMSGetErrorString: str, LMSGetDiagnostic: str };
     return { Initialize: wrap('Initialize', init), Terminate: wrap('Terminate', finish), GetValue: wrap('GetValue', getv), SetValue: wrap('SetValue', setv), Commit: wrap('Commit', commit), GetLastError: err, GetErrorString: str, GetDiagnostic: str };
   }

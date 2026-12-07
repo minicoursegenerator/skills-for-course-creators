@@ -76,7 +76,7 @@ Walk through the activity the way a learner would, then confirm in the side pane
 - The status follows your completion rule:
   - `incomplete` at launch, then `completed`, `passed`, or `failed`, for the manual rule.
   - `completed` right away, for the launch rule.
-- The score and interactions arrive as expected.
+- The score and interactions arrive as expected. Each question has its answer and correct answer; an answer missing from the store means its format did not match the interaction type.
 - There are no rows marked as errors.
 - **Relaunch** keeps a finished status and resumes saved state.
 - **Reset** starts the learner fresh.
