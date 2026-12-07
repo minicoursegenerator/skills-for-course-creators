@@ -11,9 +11,10 @@ Primary source of truth:
 - catalog.json: generated JSON mirror of catalog.yml for consumers that prefer JSON.
 
 Human-facing entry points:
-- README.md: overview, task guide, featured first-party skill, and catalog tables.
+- README.md: overview, task guide, featured first-party skills, and catalog tables.
 - CONTRIBUTING.md: submission rules and quality bar.
 - skills/edu-role-play/SKILL.md: first-party Mini Course Generator role-play skill instructions.
+- skills/scorm-packager/SKILL.md: first-party Mini Course Generator skill for packaging HTML content as SCORM 1.2 or 2004 and checking SCORM packages.
 
 Full LLM catalog:
 - llms-full.txt: expanded plain-text catalog optimized for retrieval and AI assistant context windows.
@@ -40,6 +41,7 @@ Important keywords:
 - course narration and text-to-speech
 - lecture transcription
 - concept maps and diagrams
+- SCORM packaging and LMS upload
 - learning science
 - accessibility
 - Mini Course Generator

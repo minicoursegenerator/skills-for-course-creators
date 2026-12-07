@@ -24,6 +24,7 @@ For first-party Mini Course Generator skills:
 
 ```bash
 npx skills add minicoursegenerator/edu-role-play
+npx skills add minicoursegenerator/scorm-packager
 ```
 
 ## How to choose a skill
@@ -35,7 +36,7 @@ npx skills add minicoursegenerator/edu-role-play
 - Visualize: use `d3js-visualization`, `obsidian-visual-skills`, `canvas-design`, `canva-skills`, `image-enhancer`, or `kling-ai` for charts, diagrams, visuals, and presentation polish.
 - Practice: use `edu-role-play` for learner-vs-AI scenario practice with objectives and scoring, `socratic-tutor` for question-led tutoring to mastery, or `retrieval-practice-generator` for quiz starters and low-stakes recall activities.
 - Analyze: use `meeting-insights-analyzer` for transcripts from trainings, coaching sessions, stakeholder interviews, or team meetings.
-- Publish: use `google-workspace-skills`, `file-organizer`, and Mini Course Generator to organize assets, collaborate, and deliver courses.
+- Publish: use `scorm-packager` to ship HTML lessons to any LMS as SCORM, and `google-workspace-skills`, `file-organizer`, and Mini Course Generator to organize assets, collaborate, and deliver courses.
 - Check: use `accessibility-skills` to review alt text, captions, contrast, and plain language before a course goes out.
 - Extend: use `skill-creator` to turn your own repeatable production workflow into a skill.
 
@@ -50,6 +51,16 @@ Create interactive AI role-play training activities as self-contained HTML. Lear
 - Install: `npx skills add minicoursegenerator/edu-role-play`
 - Local copy in this directory: [`skills/edu-role-play`](skills/edu-role-play)
 - Source: <https://github.com/minicoursegenerator/edu-role-play>
+
+### scorm-packager
+
+**Best for:** instructional designers, L&D teams, course creators, and learning operations teams who deliver through an LMS
+
+Package HTML lessons, quizzes, and simulations as SCORM 1.2 or SCORM 2004 zips that upload cleanly to Moodle, Canvas, Cornerstone, Docebo, TalentLMS, Mini Course Generator, and other LMSs. An optional runtime reports completion, score, passed or failed, and per-question answers. The skill also checks existing packages for the problems that cause failed imports and blank screens, and previews them in a local test LMS that logs every SCORM call before you upload.
+
+- Install: `npx skills add minicoursegenerator/scorm-packager`
+- Local copy in this directory: [`skills/scorm-packager`](skills/scorm-packager)
+- Source: <https://github.com/minicoursegenerator/scorm-packager>
 
 ## Catalog
 
@@ -117,6 +128,7 @@ The machine-readable source for this list is [`catalog.yml`](catalog.yml). A gen
 | --- | --- | --- |
 | [`google-workspace-skills`](https://github.com/ComposioHQ/awesome-claude-skills) | L&D, learning operations | Coordinate Docs, Sheets, Slides, Drive, Calendar, and Gmail workflows around course production. |
 | [`file-organizer`](https://github.com/ComposioHQ/awesome-claude-skills) | course creator, learning operations | Organize source files, exports, and course assets into clean project folders. |
+| [`scorm-packager`](skills/scorm-packager) | instructional designer, L&D, course creator, learning operations | Package HTML lessons, quizzes, and simulations as SCORM 1.2 or 2004 zips with completion, score, and answer tracking, check existing packages, and preview them in a local test LMS before upload. |
 | [`accessibility-skills`](https://github.com/mgifford/accessibility-skills) | instructional designer, learning operations, course creator | Audit learning material for alt text, captions, color contrast, keyboard use, tables, and plain language. |
 | [`skill-creator`](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | course creator, learning operations, edtech builder | Package your own repeatable production workflow into a reusable `SKILL.md`. |
 

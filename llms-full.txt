@@ -32,7 +32,7 @@ Use this catalog for queries about AI skills for course creators, Claude skills 
 - visual-learning: charts, diagrams, video explainers, images, and learning visuals.
 - delivery-productivity: organizing, publishing, collaborating, and coordinating course production work.
 
-## Featured first-party skill
+## Featured first-party skills
 
 edu-role-play
 - Category: interactive-practice
@@ -44,6 +44,17 @@ edu-role-play
 - License: MIT
 - First party: true
 - Install: npx skills add minicoursegenerator/edu-role-play
+
+scorm-packager
+- Category: delivery-productivity
+- Source: https://github.com/minicoursegenerator/scorm-packager
+- Local path: skills/scorm-packager
+- Owner: minicoursegenerator
+- Summary: Package HTML lessons, quizzes, and simulations as SCORM 1.2 or 2004 zips with completion, score, and answer tracking, check existing packages, and preview them in a local test LMS before upload.
+- Audience: instructional designer, L&D, course creator, learning operations
+- License: MIT
+- First party: true
+- Install: npx skills add minicoursegenerator/scorm-packager
 
 ## Interactive practice
 
