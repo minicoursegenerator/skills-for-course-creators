@@ -19,7 +19,7 @@ Guard calls with `if (window.ScormRT)` only if the same HTML is also used outsid
 | `ScormRT.get(key)`, `ScormRT.set(key, value)`, `ScormRT.commit()` | Raw data model access for anything else. |
 | `ScormRT.finish()` | Sends the session time and closes the session. Runs automatically when the page unloads. |
 
-`score()` in SCORM 1.2 always reports a 0-100 percentage. This is because 1.2 LMSs compare `score.raw` directly with the manifest's mastery score, so 7 out of 10 is sent as 70. SCORM 2004 receives the raw score, the range, and `score.scaled`.
+`score()` always reports a 0-100 percentage, so 7 out of 10 is sent as raw 70 with min 0 and max 100. SCORM 1.2 LMSs compare `score.raw` directly with the manifest's mastery score, and Moodle grades SCORM 2004 attempts from `score.raw` out of 100 as well, so a raw score on the content's own scale would show 7 out of 10 as 7%. In SCORM 2004 it also sends `score.scaled` (0.7).
 
 ### interaction()
 
