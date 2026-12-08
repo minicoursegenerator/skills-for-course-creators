@@ -56,6 +56,17 @@ scorm-packager
 - First party: true
 - Install: npx skills add minicoursegenerator/scorm-packager
 
+product-tour
+- Category: interactive-practice
+- Source: https://github.com/minicoursegenerator/product-tour
+- Local path: skills/product-tour
+- Owner: minicoursegenerator
+- Summary: Turn screenshots into an interactive click-through product tour or software simulation with a guided mode and a scored test mode, packaged as SCORM 1.2 or 2004 with completion, score, and per-step tracking.
+- Audience: L&D, instructional designer, customer education, trainer
+- License: MIT
+- First party: true
+- Install: npx skills add minicoursegenerator/product-tour
+
 ## Interactive practice
 
 retrieval-practice-generator

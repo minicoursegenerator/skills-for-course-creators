@@ -2,7 +2,7 @@ title: Skills for Course Creators
 description: Curated AI agent skills, Claude skills, ChatGPT workflows, and Codex skills for course creators, educators, instructional designers, L&D teams, trainers, and learning operations teams.
 canonical_url: https://github.com/minicoursegenerator/skills-for-course-creators
 maintainer: Mini Course Generator
-updated_at: "2026-12-07"
+updated_at: "2026-12-08"
 audience:
   - course creator
   - educator
@@ -35,6 +35,8 @@ keywords:
   - concept maps
   - SCORM packaging
   - LMS upload
+  - product tours
+  - software simulation
   - learning science
   - accessibility
   - WCAG
@@ -55,6 +57,21 @@ skills:
     license: MIT
     first_party: true
     install: npx skills add minicoursegenerator/edu-role-play
+
+  - name: product-tour
+    category: interactive-practice
+    url: https://github.com/minicoursegenerator/product-tour
+    local_path: skills/product-tour
+    owner: minicoursegenerator
+    summary: Turn screenshots into an interactive click-through product tour or software simulation with a guided mode and a scored test mode, packaged as SCORM 1.2 or 2004 with completion, score, and per-step tracking.
+    audience:
+      - L&D
+      - instructional designer
+      - customer education
+      - trainer
+    license: MIT
+    first_party: true
+    install: npx skills add minicoursegenerator/product-tour
 
   - name: retrieval-practice-generator
     category: interactive-practice
