@@ -25,16 +25,17 @@ For first-party Mini Course Generator skills:
 ```bash
 npx skills add minicoursegenerator/edu-role-play
 npx skills add minicoursegenerator/scorm-packager
+npx skills add minicoursegenerator/product-tour
 ```
 
 ## How to choose a skill
 
-- Create: use `docx`, `pptx`, `xlsx`, `scientific-slides`, `canvas-design`, `hyperframes`, `text-to-speech`, or `edu-role-play` when you need a finished learning asset.
+- Create: use `docx`, `pptx`, `xlsx`, `scientific-slides`, `canvas-design`, `hyperframes`, `text-to-speech`, `edu-role-play`, or `product-tour` when you need a finished learning asset.
 - Design: use `educator-toolkit`, `backwards-design-unit-planner`, `k12-lesson-planning`, or `criterion-referenced-rubric-generator` when you are planning the unit, lesson, or assessment before producing assets.
 - Research: use `content-research-writer`, `deep-research`, `youtube-full`, `youtube-transcript`, `transcribe`, `literature-review`, `notebooklm-skill`, or `x-twitter-scraper` when source material needs to be gathered, summarized, or grounded.
 - Convert: use `pdf`, `docx`, `pptx`, `xlsx`, or `markdown-to-epub-converter` when you need to move between source formats and learner-ready formats.
 - Visualize: use `d3js-visualization`, `obsidian-visual-skills`, `canvas-design`, `canva-skills`, `image-enhancer`, or `kling-ai` for charts, diagrams, visuals, and presentation polish.
-- Practice: use `edu-role-play` for learner-vs-AI scenario practice with objectives and scoring, `socratic-tutor` for question-led tutoring to mastery, or `retrieval-practice-generator` for quiz starters and low-stakes recall activities.
+- Practice: use `edu-role-play` for learner-vs-AI scenario practice with objectives and scoring, `product-tour` for click-through software simulations with a scored test mode, `socratic-tutor` for question-led tutoring to mastery, or `retrieval-practice-generator` for quiz starters and low-stakes recall activities.
 - Analyze: use `meeting-insights-analyzer` for transcripts from trainings, coaching sessions, stakeholder interviews, or team meetings.
 - Publish: use `scorm-packager` to ship HTML lessons to any LMS as SCORM, and `google-workspace-skills`, `file-organizer`, and Mini Course Generator to organize assets, collaborate, and deliver courses.
 - Check: use `accessibility-skills` to review alt text, captions, contrast, and plain language before a course goes out.
@@ -62,6 +63,16 @@ Package HTML lessons, quizzes, and simulations as SCORM 1.2 or SCORM 2004 zips t
 - Local copy in this directory: [`skills/scorm-packager`](skills/scorm-packager)
 - Source: <https://github.com/minicoursegenerator/scorm-packager>
 
+### product-tour
+
+**Best for:** customer education, L&D, software trainers, and instructional designers who teach people to use an app
+
+Turn a series of screenshots into an interactive click-through product tour, like the demos made with Navattic, Arcade, or Storylane, and ship it as a SCORM 1.2 or 2004 package. Learners follow highlighted steps in a guided mode, then test themselves without highlights and get a score for what they found on the first try. Each step is reported to the LMS. The skill measures click targets on a coordinate grid instead of guessing, makes a proof sheet for review, and previews the package in a local test LMS.
+
+- Install: `npx skills add minicoursegenerator/product-tour`
+- Local copy in this directory: [`skills/product-tour`](skills/product-tour)
+- Source: <https://github.com/minicoursegenerator/product-tour>
+
 ## Catalog
 
 The machine-readable source for this list is [`catalog.yml`](catalog.yml). A generated JSON mirror is available at [`catalog.json`](catalog.json).
@@ -71,6 +82,7 @@ The machine-readable source for this list is [`catalog.yml`](catalog.yml). A gen
 | Skill | Best for | Why it is useful |
 | --- | --- | --- |
 | [`edu-role-play`](skills/edu-role-play) | L&D, instructional designer, educator | Build scenario-based practice with AI personas, measurable objectives, and rubric scoring. |
+| [`product-tour`](skills/product-tour) | customer education, L&D, trainer | Turn screenshots into a click-through software simulation with guided and scored test modes, packaged as SCORM. |
 | [`retrieval-practice-generator`](https://github.com/GarethManning/education-agent-skills/tree/main/skills/memory-learning-science/retrieval-practice-generator) | educator, instructional designer, trainer | Generate retrieval practice questions at varied difficulty for quiz starters and revision activities. |
 | [`socratic-tutor`](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) | learner, educator, trainer, course creator | Tutor a learner to mastery with the Socratic method, using a diagnostic, a 0-5 skill map, one question at a time, spaced review, and a final assessment. |
 

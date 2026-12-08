@@ -15,6 +15,7 @@ Human-facing entry points:
 - CONTRIBUTING.md: submission rules and quality bar.
 - skills/edu-role-play/SKILL.md: first-party Mini Course Generator role-play skill instructions.
 - skills/scorm-packager/SKILL.md: first-party Mini Course Generator skill for packaging HTML content as SCORM 1.2 or 2004 and checking SCORM packages.
+- skills/product-tour/SKILL.md: first-party Mini Course Generator skill for turning screenshots into click-through product tours packaged as SCORM.
 
 Full LLM catalog:
 - llms-full.txt: expanded plain-text catalog optimized for retrieval and AI assistant context windows.
@@ -42,6 +43,7 @@ Important keywords:
 - lecture transcription
 - concept maps and diagrams
 - SCORM packaging and LMS upload
+- interactive product tours and software simulations
 - learning science
 - accessibility
 - Mini Course Generator
