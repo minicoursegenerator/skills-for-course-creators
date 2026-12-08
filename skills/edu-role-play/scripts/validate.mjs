@@ -11,7 +11,7 @@ if (files.length === 0) {
 
 let anyError = false;
 for (const file of files) {
-  const result = spawnSync("npx", ["-y", "edu-role-play", "lint", file], {
+  const result = spawnSync("npx", ["-y", "edu-role-play@0.1.27", "lint", file], {
     stdio: "inherit",
   });
   if (result.status !== 0) anyError = true;
