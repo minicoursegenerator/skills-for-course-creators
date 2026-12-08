@@ -2,6 +2,8 @@
 
 All commands are non-interactive and flag-driven. Users don't type these — their agent does.
 
+Agents run them through npx at the version this skill pins, for example `npx -y edu-role-play@0.1.27 lint <file>`. The pin matches the `allowed-tools` line in `SKILL.md`; `scripts/pin-skill-cli.mjs` moves both to a new release.
+
 ## `edu-role-play init <name> [--archetype <id>] [--force]`
 
 Scaffolds `<name>.erp` from an archetype (e.g. `skeptical-buyer`) or the blank template. `--force` to overwrite. The `.erp` extension keeps editor / Claude Code app HTML previews from auto-opening the unbundled source; `bundle` produces the playable `<name>.html`.
