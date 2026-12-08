@@ -64,7 +64,7 @@ def image_size(path):
     p = Path(path)
     ext = p.suffix.lower()
     if ext == ".svg":
-        t = p.read_text(encoding="utf-8", errors="replace")[:4000]
+        t = p.read_bytes()[:4000].decode("utf-8", "backslashreplace")
         m = re.search(r"<svg\b[^>]*>", t, re.S)
         if not m:
             return None
@@ -122,13 +122,23 @@ def image_size(path):
 # ----------------------------------------------------------------------------- tour file
 
 def slugify(text):
-    t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
-    t = re.sub(r"[^A-Za-z0-9]+", "-", t).strip("-").lower()
+    t = "".join(c for c in unicodedata.normalize("NFKD", text) if ord(c) < 128)
+    t = re.sub(r"^-+|-+$", "", re.sub(r"[^A-Za-z0-9]+", "-", t)).lower()
     return t or "tour"
 
 
+_XML_ESCAPES = str.maketrans({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})
+
+
 def xml_escape(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+    return s.translate(_XML_ESCAPES)
+
+
+def fill_slots(text, slots):
+    """Put each value in place of its placeholder in a template."""
+    for placeholder, value in slots.items():
+        text = text.replace(placeholder, value)
+    return text
 
 
 def is_box(v):
@@ -398,20 +408,23 @@ def cmd_build(a):
     }
 
     page = (ASSETS / "player.html").read_text(encoding="utf-8")
-    tour_js = json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
-    page = page.replace("/*TOUR*/", tour_js).replace("/*TITLE*/", html.escape(title)).replace(
-        "/*LANG*/", html.escape(tour.get("language", "en")))
+    tour_js = fill_slots(json.dumps(data, ensure_ascii=False, indent=1), {"</": "<\\/"})
+    page = fill_slots(page, {
+        "/*TOUR*/": tour_js,
+        "/*TITLE*/": html.escape(title),
+        "/*LANG*/": html.escape(tour.get("language", "en")),
+    })
     if a.web:
-        page = page.replace("<!--RUNTIME-->\n", "")
+        page = fill_slots(page, {"<!--RUNTIME-->\n": ""})
     else:
         attrs = ' data-scorm-version="%s" data-completion="manual"' % version
         if mastery is not None:
             attrs += ' data-mastery="%d"' % int(mastery)
-        page = page.replace("<!--RUNTIME-->", '<script src="%s"%s></script>' % (RUNTIME_NAME, attrs))
+        page = fill_slots(page, {"<!--RUNTIME-->": '<script src="%s"%s></script>' % (RUNTIME_NAME, attrs)})
         shutil.copy2(str(ASSETS / RUNTIME_NAME), str(out / RUNTIME_NAME))
     (out / "index.html").write_text(page, encoding="utf-8")
 
-    files = sorted(str(f.relative_to(out)).replace("\\", "/") for f in out.rglob("*") if f.is_file())
+    files = sorted(f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file())
     size_kb = sum((out / f).stat().st_size for f in files) / 1024
     rep.print()
     print("\n%s %s" % (paint("32", "Built"), out))
@@ -425,7 +438,7 @@ def cmd_build(a):
     ident = "%s-%s" % (slug[:40], hashlib.sha1(title.encode()).hexdigest()[:8])
     (out / "imsmanifest.xml").write_text(
         build_manifest(ident, title, version, files, mastery, tour.get("description")), encoding="utf-8")
-    zpath = out_root / ("%s-scorm%s.zip" % (slug, version.replace(".", "")))
+    zpath = out_root / ("%s-scorm%s.zip" % (slug, "".join(version.split("."))))
     with zipfile.ZipFile(str(zpath), "w", zipfile.ZIP_DEFLATED) as z:
         for rel in ["imsmanifest.xml"] + files:
             z.write(str(out / rel), rel)
