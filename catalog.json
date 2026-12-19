@@ -376,6 +376,22 @@
       "install": "npx skills add K-Dense-AI/scientific-agent-skills"
     },
     {
+      "name": "healthvietnam-medical-qa-research",
+      "category": "research-source-material",
+      "url": "https://github.com/healthvietnam/healthvietnam.com/tree/main/skills/medical-qa-research",
+      "owner": "healthvietnam",
+      "summary": "Retrieve cited medical, condition, nutrition, and preventive-care reference material in 8 languages (vi, en, zh, th, id, lo, km, my) via a zero-auth Read-Only Remote MCP server for health and nursing course design.",
+      "audience": [
+        "educator",
+        "instructional designer",
+        "course creator",
+        "L&D"
+      ],
+      "license": "CC-BY-4.0",
+      "first_party": false,
+      "install": "npx skills add healthvietnam/healthvietnam.com --skill medical-qa-research"
+    },
+    {
       "name": "meeting-insights-analyzer",
       "category": "training-analysis",
       "url": "https://github.com/skillcreatorai/Awesome-Agent-Skills",

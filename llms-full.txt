@@ -247,6 +247,15 @@ literature-review
 - Audience: researcher, instructional designer, educator
 - License: MIT
 - First party: false
+
+healthvietnam-medical-qa-research
+- Source: https://github.com/healthvietnam/healthvietnam.com/tree/main/skills/medical-qa-research
+- Owner: healthvietnam
+- Summary: Retrieve cited medical, condition, nutrition, and preventive-care reference material in 8 languages (vi, en, zh, th, id, lo, km, my) via a zero-auth Read-Only Remote MCP server for health and nursing course design.
+- Audience: educator, instructional designer, course creator, L&D
+- License: CC-BY-4.0
+- First party: false
+- Install: npx skills add healthvietnam/healthvietnam.com --skill medical-qa-research
 - Install: npx skills add K-Dense-AI/scientific-agent-skills
 
 ## Training analysis

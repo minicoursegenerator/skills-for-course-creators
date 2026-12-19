@@ -114,6 +114,7 @@ The machine-readable source for this list is [`catalog.yml`](catalog.yml). A gen
 | [`x-twitter-scraper`](https://github.com/Xquik-dev/x-twitter-scraper) | course creator, instructional designer, L&D | Gather public X posts, profile context, and media references as source material for lessons and training feedback. |
 | [`transcribe`](https://github.com/openai/skills/tree/main/skills/.curated/transcribe) | instructional designer, course creator, L&D | Transcribe recorded lectures, webinars, and subject-matter expert interviews with speaker labels so the text can become lessons, notes, and quizzes. |
 | [`literature-review`](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/literature-review) | researcher, instructional designer, educator | Run systematic, scoping, or narrative literature reviews across PubMed, arXiv, Semantic Scholar, and other sources, with citation checks, to ground science and health course content in current evidence. |
+| [`healthvietnam-medical-qa-research`](https://github.com/healthvietnam/healthvietnam.com/tree/main/skills/medical-qa-research) | educator, instructional designer, course creator, L&D | Retrieve cited medical, condition, nutrition, and preventive-care reference material in 8 languages (`vi`, `en`, `zh`, `th`, `id`, `lo`, `km`, `my`) via a zero-auth Read-Only Remote MCP server for health and nursing course design. |
 
 ### Training analysis
 
